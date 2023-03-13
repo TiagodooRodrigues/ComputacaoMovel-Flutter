@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:projeto/listagemDetalhesScreen.dart';
 import 'package:projeto/registo.dart';
 import 'package:projeto/registoEditScreen.dart';
-import 'package:projeto/widget/button_widget.dart';
 
 class listagemAvaliacaoScreen extends StatefulWidget {
   const listagemAvaliacaoScreen({Key? key, required this.listaRegistos}):super (key: key);
@@ -96,12 +95,6 @@ class _listagemAvaliacaoScreenState extends State<listagemAvaliacaoScreen> {
       ),
     );
   }
-  void ordernar(List<Registo> lista) {
-    lista.sort((a,b) => a.data.compareTo(b.data));
-  }
-  bool isValidEditorEliminate (Registo registo){
-    return DateTime.parse(registo.data).isAfter(DateTime.now());
-  }
   Widget buildEditarButton(Registo avaliacao , int index) => Builder(
     builder: (context) => TextButton(
       child: Icon(Icons.edit),
@@ -191,4 +184,10 @@ class _listagemAvaliacaoScreenState extends State<listagemAvaliacaoScreen> {
       },
     );
   }
+}
+void ordernar(List<Registo> lista) {
+  lista.sort((a,b) => a.data.compareTo(b.data));
+}
+bool isValidEditorEliminate (Registo registo){
+  return DateTime.parse(registo.data).isAfter(DateTime.now());
 }

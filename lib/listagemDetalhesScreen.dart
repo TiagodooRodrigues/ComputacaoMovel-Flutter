@@ -2,7 +2,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:projeto/registo.dart';
-import 'package:projeto/widget/button_widget.dart';
 import 'package:share/share.dart';
 
 class listagemAvaliacaoDetalhesScreen extends StatefulWidget {
@@ -41,9 +40,7 @@ class _listagemAvaliacaoDetalhesScreenState extends State<listagemAvaliacaoDetal
             Center(child: Text(avaliacao.dificuldade.toString())),
             Center(child: Text(avaliacao.observacoes)),
             FloatingActionButton(onPressed: () {
-              Share.share( "Mensagem do Dealer!!\n"
-                  "Vamos ter avaliação de ${avaliacao.disciplina}, em ${avaliacao.data}, com a dificuldade de ${avaliacao.dificuldade} numa escala de 1 a 5."
-                  "\nObservações para esta avaliação: ${avaliacao.observacoes}");
+              Share.share(mensagemPartilhada(avaliacao));
             },
             child: Icon(Icons.share),)
           ],
@@ -52,3 +49,8 @@ class _listagemAvaliacaoDetalhesScreenState extends State<listagemAvaliacaoDetal
     );
   }
 }
+  String mensagemPartilhada(Registo avaliacao) {
+    return ("Mensagem do Dealer!!\n"
+        "Vamos ter avaliação de ${avaliacao.disciplina}, em ${avaliacao.data}, com a dificuldade de ${avaliacao.dificuldade} numa escala de 1 a 5."
+        "\nObservações para esta avaliação: ${avaliacao.observacoes}");
+  }

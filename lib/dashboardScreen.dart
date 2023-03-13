@@ -14,95 +14,114 @@ class DashBoardScreen extends StatefulWidget {
 class _DashBoardScreenState extends State<DashBoardScreen> {
   DateTime _focusedDay = DateTime.now();
   DateTime? _selectedDay;
+
   @override
   void initState() {
     _selectedDay = DateTime.now();
     super.initState();
   }
-  void ordernar(List<Registo> lista) {
-    lista.sort((a,b) => a.data.compareTo(b.data));
-  }
+
   @override
   Widget build(BuildContext context) {
-    final sreenHeight = MediaQuery.of(context).size.height;
+    final sreenHeight = MediaQuery
+        .of(context)
+        .size
+        .height;
     return MaterialApp(
       theme: ThemeData(
         primarySwatch: Colors.deepOrange,
       ),
       home: Scaffold(
-        appBar: AppBar(
-          title: Text("iQueChumbei"),
-        ),
-        body: SingleChildScrollView(
-          child: Column ( children: [
-            Text("Nível médio de dificuldade das avaliações dos próximos 7 dias"),
-            Text(dificuldade7dias(widget.listaRegistos)),
-            Text("Nível médio de dificuldade das avaliações entre os 7 dias e os 14 dias"),
-            Text(dificuldade14dias(widget.listaRegistos)),
-            SizedBox(height: 30),
-            Text("Calendário Semanal"),
-              Container(child:
-              TableCalendar(
-                locale: "en_US",
-                rowHeight: 43,
-                headerStyle: HeaderStyle(formatButtonVisible: false,
-                    titleTextStyle: TextStyle(color: Colors.white),
-                    titleCentered: true,
-                    decoration: BoxDecoration(
-                      color: Colors.deepOrange,
-                    )
+          appBar: AppBar(
+            title: Text("iQueChumbei"),
+          ),
+          body: SingleChildScrollView(
+              child: Column(children: [
+                Text(
+                    "Nível médio de dificuldade das avaliações dos próximos 7 dias"),
+                Text(dificuldade7dias(widget.listaRegistos)),
+                Text(
+                    "Nível médio de dificuldade das avaliações entre os 7 dias e os 14 dias"),
+                Text(dificuldade14dias(widget.listaRegistos)),
+                SizedBox(height: 30),
+                Text("Calendário Semanal"),
+                Container(child:
+                TableCalendar(
+                  locale: "en_US",
+                  rowHeight: 43,
+                  headerStyle: HeaderStyle(formatButtonVisible: false,
+                      titleTextStyle: TextStyle(color: Colors.white),
+                      titleCentered: true,
+                      decoration: BoxDecoration(
+                        color: Colors.deepOrange,
+                      )
+                  ),
+                  availableGestures: AvailableGestures.all,
+                  focusedDay: _focusedDay,
+                  firstDay: DateTime.now(),
+                  lastDay: DateTime.now().add(Duration(days: 7)),
+                  onDaySelected: (selectedDay, focusedDay) {
+                    if (!isSameDay(_selectedDay, selectedDay)) {
+                      // Call `setState()` when updating the selected day
+                      setState(() {
+                        _selectedDay = selectedDay;
+                        _focusedDay = focusedDay;
+                      });
+                    }
+                  },
+                  onPageChanged: (focusedDay) {
+                    // No need to call `setState()` here
+                    _focusedDay = focusedDay;
+                  },
+                  selectedDayPredicate: (day) {
+                    // Use `selectedDayPredicate` to determine which day is currently selected.
+                    // If this returns true, then `day` will be marked as selected.
+                    // Using `isSameDay` is recommended to disregard
+                    // the time-part of compared DateTime objects.
+                    return isSameDay(_selectedDay, day);
+                  },
+                  calendarStyle: CalendarStyle(
+                      weekendTextStyle: TextStyle(color: Colors.deepOrange),
+                      selectedDecoration: BoxDecoration(
+                        color: Colors.deepOrange,
+                        shape: BoxShape.circle,
+                      )
+                  ),
+                  eventLoader: (day) =>
+                      registosDesseDia(widget.listaRegistos, day),
+                )),
+                Column(
+                    children: [
+                      SizedBox(height: 30,),
+                      Text("Eventos"),
+                      for ( int i = 0; i <
+                          registosDesseDia(widget.listaRegistos, _selectedDay!)
+                              .length; i++)
+                        if (i != registosDesseDia(
+                            widget.listaRegistos, _selectedDay!).length -
+                            1 )...[
+                          Card(child: ListTile(title: Text(registosDesseDia(
+                              widget.listaRegistos, _selectedDay!)[i]
+                              .toString()), subtitle: Text(registosDesseDia(
+                              widget.listaRegistos, _selectedDay!)[i]
+                              .apresentacao()))), SizedBox(height: 10,),
+                        ] else
+                          ...[
+                            Card(child: ListTile(title: Text(registosDesseDia(
+                                widget.listaRegistos, _selectedDay!)[i]
+                                .toString()), subtitle: Text(registosDesseDia(
+                                widget.listaRegistos, _selectedDay!)[i]
+                                .apresentacao())))
+                          ],
+                    ]
                 ),
-                availableGestures: AvailableGestures.all,
-                focusedDay: _focusedDay,
-                firstDay: DateTime.now(),
-                lastDay: DateTime.now().add(Duration(days: 7)),
-                onDaySelected: (selectedDay, focusedDay) {
-                  if (!isSameDay(_selectedDay, selectedDay)) {
-                    // Call `setState()` when updating the selected day
-                    setState(() {
-                      _selectedDay = selectedDay;
-                      _focusedDay = focusedDay;
-                    });
-                  }
-                },
-                onPageChanged: (focusedDay) {
-                  // No need to call `setState()` here
-                  _focusedDay = focusedDay;
-                },
-                selectedDayPredicate: (day) {
-                  // Use `selectedDayPredicate` to determine which day is currently selected.
-                  // If this returns true, then `day` will be marked as selected.
-                  // Using `isSameDay` is recommended to disregard
-                  // the time-part of compared DateTime objects.
-                  return isSameDay(_selectedDay, day);
-                },
-                calendarStyle: CalendarStyle(
-                  weekendTextStyle: TextStyle(color: Colors.deepOrange),
-                  selectedDecoration: BoxDecoration(
-                    color: Colors.deepOrange,
-                    shape: BoxShape.circle,
-                  )
-                ),
-                eventLoader: (day) => registosDesseDia(widget.listaRegistos, day),
-              )),
-            Column(
-              children: [
-                SizedBox(height: 30,),
-                Text("Eventos"),
-                for ( int i = 0 ; i < registosDesseDia(widget.listaRegistos, _selectedDay!).length ; i++)
-                  if (i != registosDesseDia(widget.listaRegistos, _selectedDay!).length -1 )...[
-                    Card(child: ListTile( title:Text(registosDesseDia(widget.listaRegistos, _selectedDay!)[i].toString()),subtitle:Text(registosDesseDia(widget.listaRegistos, _selectedDay!)[i].apresentacao()))),SizedBox(height: 10,),
-                  ] else...[
-                    Card(child: ListTile(title:Text(registosDesseDia(widget.listaRegistos, _selectedDay!)[i].toString()),subtitle:Text(registosDesseDia(widget.listaRegistos, _selectedDay!)[i].apresentacao())))
               ],
-              ]
-            ),
-          ],
-        )
-      )
+              )
+          )
       ),
     );
   }
+}
   String dificuldade7dias(List<Registo> listaRegistos) {
     List<int> listaDificuldades = [];
     double media = 0;
@@ -156,4 +175,6 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
     }
     return listaDesseDia;
   }
+  void ordernar(List<Registo> lista) {
+  lista.sort((a,b) => a.data.compareTo(b.data));
 }
