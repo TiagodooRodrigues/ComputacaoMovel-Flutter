@@ -10,6 +10,7 @@ class iQueChumbei extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final List<Registo> listaRegistos = [];
+    adicionarRegistosPreCarregados(listaRegistos);
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(
@@ -70,5 +71,16 @@ class _MainScreenState extends State<MainScreen> {
         )// This trailing comma makes auto-formatting nicer for build methods.
     );
   }
+}
+void adicionarRegistosPreCarregados(List<Registo> preLista) {
+  final lista = ['Frequência', 'Mini-Teste', 'Projeto', 'Defesa'];
+  Registo registo1 = Registo("Matematica I", lista[0],"2023-03-08 15:30",3,"");
+  Registo registo2 = Registo("Algoritmia", lista[1],"2023-03-14 20:30",5,"");
+  Registo registo3 = Registo("Base Dados", lista[2],"2023-03-20 20:30",2,"");
+  Registo registo4 = Registo("Engenharia Requisitos", lista[3],"2023-03-15 20:30",2,"Fundamentar a construcao de use cases");
+  preLista.add(registo1);
+  preLista.add(registo2);
+  preLista.add(registo3);
+  preLista.add(registo4);
 }
 
