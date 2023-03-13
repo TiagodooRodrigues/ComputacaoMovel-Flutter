@@ -148,8 +148,8 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
     if (listaRegistos.isNotEmpty) {
       for(int i = 0 ; i < listaRegistos.length; i++) {
         Registo registo = listaRegistos[i];
-        DateTime dataAtual = DateTime.parse(registo.data);
-        if ((dataAtual.day == data.day && dataAtual.month == data.month && dataAtual.year == data.year) && dataAtual.isAfter(data)){
+        DateTime dataRegisto = DateTime.parse(registo.data);
+        if ((dataRegisto.day == data.day && dataRegisto.month == data.month && dataRegisto.year == data.year) && dataRegisto.isAfter(DateTime.now())){
           listaDesseDia.add(registo);
         }
       }
