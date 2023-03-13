@@ -34,11 +34,11 @@ class _listagemAvaliacaoDetalhesScreenState extends State<listagemAvaliacaoDetal
         ),
         body: Column(
           children: [
-            Center(child: Text(avaliacao.disciplina)),
-            Center(child: Text(avaliacao.avaliacao)),
-            Center(child: Text(avaliacao.data)),
-            Center(child: Text(avaliacao.dificuldade.toString())),
-            Center(child: Text(avaliacao.observacoes)),
+            Center(child: Text("Disciplina: " + avaliacao.disciplina)),
+            Center(child: Text("Tipo : "+ avaliacao.avaliacao)),
+            Center(child: Text("Data : "+ avaliacao.data)),
+            Center(child: Text("Dificuldade : " + avaliacao.dificuldade.toString())),
+            Center(child: Text("Observações : " + avaliacao.observacoes)),
             FloatingActionButton(onPressed: () {
               Share.share(mensagemPartilhada(avaliacao));
             },
